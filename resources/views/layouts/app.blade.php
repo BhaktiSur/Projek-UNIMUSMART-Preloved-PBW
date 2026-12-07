@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>@yield('title', 'Preloved UNIMUS')</title>
 
-<link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
-<script src="{{ asset('js/app.js') }}" defer></script>
-
+    <script src="{{ asset('js/app.js') }}" defer></script>
 </head>
+
 <body>
 
     <header class="site-header">
@@ -28,7 +29,20 @@
                 <a href="{{ url('/profil') }}" class="{{ request()->is('profil') ? 'active' : '' }}">Profil Saya</a>
             </nav>
 
-            <a href="{{ url('/login') }}">Masuk</a>
+            @guest
+            <a href="{{ route('login') }}">
+                Masuk
+            </a>
+
+            @else
+            <form action="{{ route('logout') }}" method="POST"
+                style="display: inline;">
+                @csrf
+                <button type="submit">
+                    Keluar
+                </button>
+            </form>
+            @endguest
         </div>
     </header>
 
@@ -44,4 +58,5 @@
     </footer>
 
 </body>
+
 </html>

@@ -16,6 +16,8 @@ Route::post('/register', [AuthController::class, 'register'])
 
 // LOGIN
 Route::view('/login', 'login')->name('login');
+Route::post('/login', [AuthController::class, 'login'])
+    ->name('login.store');
 
 // KATALOG
 Route::get('/katalog', [BarangController::class, 'katalog'])
@@ -24,8 +26,17 @@ Route::get('/katalog', [BarangController::class, 'katalog'])
 Route::get('/detailbarang/{id}', [BarangController::class, 'detail'])
     ->name('barang.detail');
 
+// MENU KHUSUS PENGGUNA LOGIN
+Route::middleware('auth')->group(function () {
+    // JUAL BARANG
+    Route::view('/jual', 'jual')
+        ->name('barang.create');
+    // LOGOUT
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+});
+
 // MENU LAINNYA
-Route::view('/jual', 'jual');
 Route::view('/profil', 'profil');
 Route::view('/transaksi', 'transaksi');
 Route::view('/bantuan', 'bantuan');

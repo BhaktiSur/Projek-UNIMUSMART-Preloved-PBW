@@ -13,17 +13,28 @@
                 Preloved UNIMUS.
             </p>
 
-            <form action="{{ url('/login') }}" method="GET">
+            {{-- Pesan error --}}
+            @if ($errors->any())
+            <div class="alert alert-danger">
+                @foreach ($errors->all() as $error)
+                <p>{{ $error }}</p>
+                @endforeach
+            </div>
+            @endif
+
+            {{-- Form login --}}
+            <form action="{{ route('login.store') }}" method="POST">
+                @csrf
                 <div class="form-group">
                     <label for="email">Email</label>
                     <input
                         type="email"
                         id="email"
                         name="email"
-                        placeholder="Masukkan email kamu"
+                        value="{{ old('email') }}"
+                        placeholder="Masukkan email"
                         autocomplete="email"
-                        required
-                    >
+                        required>
                 </div>
 
                 <div class="form-group">
@@ -34,11 +45,10 @@
                         name="password"
                         placeholder="Masukkan kata sandi"
                         autocomplete="current-password"
-                        required
-                    >
+                        required>
                 </div>
 
-                <button type="button">
+                <button type="submit">
                     Masuk
                 </button>
             </form>

@@ -6,6 +6,12 @@
 <section class="catalog-page">
     <div class="container">
         <h1>Katalog Barang</h1>
+        @if (session('success'))
+            <div class="unimart-chat-alert"
+                style="background: #e8f5e9; color: #246b36;">
+                {{ session('success') }}
+            </div>
+        @endif
 
         <p>
             Jelajahi barang preloved dari komunitas mahasiswa UNIMUS.
@@ -36,10 +42,10 @@
         </form>
 
         @php
-        $keyword = strtolower(trim(request('q', '')));
-        $categoryFilter = request('kategori', '');
+             $keyword = strtolower(trim(request('q', '')));
+                $categoryFilter = request('kategori', '');
 
-        $filteredProducts = $products->filter(function ($product) use ($keyword, $categoryFilter) {
+             $filteredProducts = $products->filter(function ($product) use ($keyword, $categoryFilter) {
 
         $matchesKeyword = $keyword === ''
         || str_contains(strtolower($product->nama), $keyword);

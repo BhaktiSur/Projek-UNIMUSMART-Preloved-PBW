@@ -29,4 +29,18 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function barang()
+{
+    return $this->hasMany(Barang::class);
+}
+
+public function pembelianChat()
+{
+    return $this->hasMany(Conversation::class, 'buyer_id');
+}
+
+public function penjualanChat()
+{
+    return $this->hasMany(Conversation::class, 'seller_id');
+}
 }

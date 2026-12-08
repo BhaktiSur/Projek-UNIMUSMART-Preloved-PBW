@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ChatController;
 
 Route::redirect('/', '/index');
 
@@ -31,6 +32,23 @@ Route::middleware('auth')->group(function () {
     // JUAL BARANG
     Route::view('/jual', 'jual')
         ->name('barang.create');
+
+        Route::post('/jual', [BarangController::class, 'store'])
+    ->name('barang.store');
+
+            // CHAT
+    Route::get('/chat', [ChatController::class, 'index'])
+        ->name('chat.index');
+
+    Route::post('/chat/barang/{barangId}', [ChatController::class, 'mulai'])
+        ->name('chat.start');
+
+    Route::get('/chat/{conversationId}', [ChatController::class, 'show'])
+        ->name('chat.show');
+
+    Route::post('/chat/{conversationId}/pesan', [ChatController::class, 'kirim'])
+        ->name('chat.send');
+
     // LOGOUT
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');

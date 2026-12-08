@@ -20,4 +20,14 @@ class Barang extends Model
         'lokasi',
         'status',
     ];
+
+    public function user()
+{
+    return $this->belongsTo(User::class);
+}
+
+public function conversations()
+{
+    return $this->hasMany(Conversation::class);
+}
 }

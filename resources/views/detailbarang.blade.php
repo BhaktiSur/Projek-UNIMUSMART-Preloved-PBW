@@ -5,6 +5,11 @@
 @section('content')
 <section class="product-detail-page">
     <div class="container">
+        @if (session('error'))
+    <div class="unimart-chat-alert">
+        {{ session('error') }}
+    </div>
+        @endif
 
         <p class="breadcrumb">
             <a href="{{ url('/index') }}">Beranda</a>
@@ -56,25 +61,65 @@
                 <p>{{ $product->deskripsi }}</p>
 
                 <p>
-                    <strong>Penjual:</strong>
-                    {{ $product->user_id
-                        ? 'Informasi penjual tersedia berdasarkan ID pengguna'
-                        : 'Informasi penjual belum tersedia' }}
+                        <strong>Penjual:</strong>
+
+                          {{ $product->user
+                            ? $product->user->name
+                             : 'Informasi penjual belum tersedia' }}
                 </p>
 
                 <div class="product-actions">
-                    <button type="button" id="btn-bagikan" class="btn-share">
-                        Bagikan
+
+    @if ($product->user_id)
+
+        @auth
+
+            @if ((int) auth()->id() !== (int) $product->user_id)
+
+                <form action="{{ route('chat.start', $product->id) }}"
+                    method="POST">
+
+                    @csrf
+
+                    <button type="submit" class="btn-chat-seller">
+                        Hubungi Penjual
                     </button>
 
-                    <a href="{{ url('/transaksi') }}?id={{ $product->id }}">
-                        Lanjut ke Transaksi
-                    </a>
+                </form>
 
-                    <a href="{{ route('barang.katalog') }}">
-                        Kembali ke Katalog
-                    </a>
-                </div>
+            @else
+
+                <p>Ini adalah barang yang kamu jual.</p>
+
+            @endif
+
+        @else
+
+            <a href="{{ route('login') }}" class="btn-chat-seller">
+                Masuk untuk Chat Penjual
+            </a>
+
+        @endauth
+
+    @else
+
+        <p>Penjual belum tersedia.</p>
+
+    @endif
+
+    <button type="button" id="btn-bagikan" class="btn-share">
+        Bagikan
+    </button>
+
+    <a href="{{ url('/transaksi') }}?id={{ $product->id }}">
+        Lanjut ke Transaksi
+    </a>
+
+    <a href="{{ route('barang.katalog') }}">
+        Kembali ke Katalog
+    </a>
+
+</div>
 
             </div>
         </div>

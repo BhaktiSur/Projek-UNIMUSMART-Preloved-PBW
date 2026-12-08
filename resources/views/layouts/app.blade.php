@@ -27,6 +27,12 @@
                 <a href="{{ url('/transaksi') }}" class="{{ request()->is('transaksi') ? 'active' : '' }}">Transaksi</a>
                 <a href="{{ url('/bantuan') }}" class="{{ request()->is('bantuan') ? 'active' : '' }}">Bantuan</a>
                 <a href="{{ url('/profil') }}" class="{{ request()->is('profil') ? 'active' : '' }}">Profil Saya</a>
+                @auth
+                    <a href="{{ route('chat.index') }}"
+                        class="{{ request()->is('chat*') ? 'active' : '' }}">
+                        Chat
+                    </a>
+                @endauth
             </nav>
 
             @guest

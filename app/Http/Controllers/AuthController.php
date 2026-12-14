@@ -6,34 +6,41 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 
 class AuthController extends Controller
 {
-    public function register(Request $request)
-    {
-        // Validasi data registrasi
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:users,email',
-            'password' => 'required|string|min:8|confirmed',
-        ]);
+    // REGISTER
+    
+public function register(Request $request)
+{
+    $validated = $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|max:255|unique:users,email',
+        'role' => 'required|in:pembeli,penjual',
+        'password' => 'required|string|min:8|confirmed',
+    ]);
 
-        // Membuat akun baru
-        $user = new User();
+    $user = new User();
 
-        $user->name = $validated['name'];
-        $user->email = $validated['email'];
-        $user->password = Hash::make($validated['password']);
+    $user->name = $validated['name'];
+    $user->email = $validated['email'];
+    $user->role = $validated['role'];
+    $user->password = Hash::make($validated['password']);
 
-        $user->save();
+    $user->save();
 
-        Auth::login($user);
+    Auth::login($user);
 
-        $request->session()->regenerate();
+    $request->session()->regenerate();
 
-        return redirect('/index')
-            ->with('success', 'Akun berhasil dibuat!');
+    if ($user->role === 'penjual') {
+        return redirect('/dashboard-penjual');
     }
+
+    return redirect('/dashboard-pembeli');
+}
+
 
     // LOGIN
     public function login(Request $request)
@@ -47,11 +54,12 @@ class AuthController extends Controller
 
             $request->session()->regenerate();
 
-            return redirect()->intended('/index')
+            $user = Auth::user();
+
+            return $this->redirectDashboard($user)
                 ->with('success', 'Berhasil login!');
         }
 
-        // Jika login gagal
         return back()
             ->withErrors([
                 'email' => 'Email atau kata sandi yang kamu masukkan salah.',
@@ -59,6 +67,15 @@ class AuthController extends Controller
             ->onlyInput('email');
     }
 
+    // REDIRECT SESUAI ROLE
+    private function redirectDashboard(User $user)
+    {
+        if ($user->role === 'penjual') {
+            return redirect()->route('penjual.dashboard');
+        }
+
+        return redirect()->route('pembeli.dashboard');
+    }
 
     // LOGOUT
     public function logout(Request $request)
@@ -66,7 +83,6 @@ class AuthController extends Controller
         Auth::logout();
 
         $request->session()->invalidate();
-
         $request->session()->regenerateToken();
 
         return redirect('/index')

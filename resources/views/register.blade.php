@@ -23,14 +23,11 @@
                 </div>
             @endif
 
-            <form action="{{ url('/register') }}" method="POST">
-
-                {{-- Keamanan form Laravel --}}
+            <form action="{{ route('register.store') }}" method="POST">
                 @csrf
 
                 <div class="form-group">
                     <label for="nama">Nama Lengkap</label>
-
                     <input
                         type="text"
                         id="nama"
@@ -44,7 +41,6 @@
 
                 <div class="form-group">
                     <label for="email">Email</label>
-
                     <input
                         type="email"
                         id="email"
@@ -56,9 +52,27 @@
                     >
                 </div>
 
+                {{-- Pilihan Role --}}
+                <div class="form-group">
+                    <label for="role">Daftar Sebagai</label>
+
+                    <select id="role" name="role" required>
+                        <option value="">Pilih jenis akun</option>
+
+                        <option value="pembeli"
+                            {{ old('role') == 'pembeli' ? 'selected' : '' }}>
+                            Pembeli
+                        </option>
+
+                        <option value="penjual"
+                            {{ old('role') == 'penjual' ? 'selected' : '' }}>
+                            Penjual
+                        </option>
+                    </select>
+                </div>
+
                 <div class="form-group">
                     <label for="password">Kata Sandi</label>
-
                     <input
                         type="password"
                         id="password"

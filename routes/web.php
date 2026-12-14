@@ -17,26 +17,42 @@ Route::post('/register', [AuthController::class, 'register'])
 
 // LOGIN
 Route::view('/login', 'login')->name('login');
+
 Route::post('/login', [AuthController::class, 'login'])
     ->name('login.store');
 
-// KATALOG
+// KATALOG DAN DETAIL BARANG
 Route::get('/katalog', [BarangController::class, 'katalog'])
     ->name('barang.katalog');
 
 Route::get('/detailbarang/{id}', [BarangController::class, 'detail'])
     ->name('barang.detail');
 
-// MENU KHUSUS PENGGUNA LOGIN
-Route::middleware('auth')->group(function () {
-    // JUAL BARANG
+// DASHBOARD PENJUAL
+Route::middleware(['auth', 'role:penjual'])->group(function () {
+
+    Route::view('/dashboard-penjual', 'dashboard-penjual')
+        ->name('penjual.dashboard');
+
     Route::view('/jual', 'jual')
         ->name('barang.create');
 
-        Route::post('/jual', [BarangController::class, 'store'])
-    ->name('barang.store');
+    Route::post('/jual', [BarangController::class, 'store'])
+        ->name('barang.store');
 
-            // CHAT
+});
+
+// DASHBOARD PEMBELI
+Route::middleware(['auth', 'role:pembeli'])->group(function () {
+
+    Route::view('/dashboard-pembeli', 'dashboard-pembeli')
+        ->name('pembeli.dashboard');
+
+});
+
+// CHAT UNTUK KEDUA ROLE
+Route::middleware('auth')->group(function () {
+
     Route::get('/chat', [ChatController::class, 'index'])
         ->name('chat.index');
 
@@ -49,12 +65,18 @@ Route::middleware('auth')->group(function () {
     Route::post('/chat/{conversationId}/pesan', [ChatController::class, 'kirim'])
         ->name('chat.send');
 
-    // LOGOUT
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
+
 });
 
 // MENU LAINNYA
-Route::view('/profil', 'profil');
-Route::view('/transaksi', 'transaksi');
-Route::view('/bantuan', 'bantuan');
+Route::middleware('auth')->group(function () {
+
+    Route::view('/profil', 'profil')->name('profil');
+
+    Route::view('/transaksi', 'transaksi')->name('transaksi');
+
+    Route::view('/bantuan', 'bantuan')->name('bantuan');
+
+});

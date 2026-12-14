@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -16,39 +17,71 @@
 
     <header class="site-header">
         <div class="container">
+
             <a href="{{ url('/index') }}" class="logo">
                 Preloved UNIMUS
             </a>
 
             <nav class="navbar">
-                <a href="{{ url('/index') }}" class="{{ request()->is('index') ? 'active' : '' }}">Beranda</a>
-                <a href="{{ url('/katalog') }}" class="{{ request()->is('katalog*') ? 'active' : '' }}">Katalog</a>
-                <a href="{{ url('/jual') }}" class="{{ request()->is('jual') ? 'active' : '' }}">Jual Barang</a>
-                <a href="{{ url('/transaksi') }}" class="{{ request()->is('transaksi') ? 'active' : '' }}">Transaksi</a>
-                <a href="{{ url('/bantuan') }}" class="{{ request()->is('bantuan') ? 'active' : '' }}">Bantuan</a>
-                <a href="{{ url('/profil') }}" class="{{ request()->is('profil') ? 'active' : '' }}">Profil Saya</a>
+
+                <a href="{{ url('/index') }}"
+                    class="{{ request()->is('index') ? 'active' : '' }}">
+                    Beranda
+                </a>
+
+                <a href="{{ url('/katalog') }}"
+                    class="{{ request()->is('katalog*') ? 'active' : '' }}">
+                    Katalog
+                </a>
+
+                {{-- Menu khusus penjual --}}
                 @auth
+                    @if(auth()->user()->role === 'penjual')
+                        <a href="{{ url('/jual') }}"
+                            class="{{ request()->is('jual') ? 'active' : '' }}">
+                            Jual Barang
+                        </a>
+                    @endif
+                @endauth
+
+                <a href="{{ url('/transaksi') }}"
+                    class="{{ request()->is('transaksi') ? 'active' : '' }}">
+                    Transaksi
+                </a>
+
+                <a href="{{ url('/bantuan') }}"
+                    class="{{ request()->is('bantuan') ? 'active' : '' }}">
+                    Bantuan
+                </a>
+
+                @auth
+                    <a href="{{ url('/profil') }}"
+                        class="{{ request()->is('profil') ? 'active' : '' }}">
+                        Profil Saya
+                    </a>
+
                     <a href="{{ route('chat.index') }}"
                         class="{{ request()->is('chat*') ? 'active' : '' }}">
                         Chat
                     </a>
                 @endauth
+
             </nav>
 
             @guest
-            <a href="{{ route('login') }}">
-                Masuk
-            </a>
-
+                <a href="{{ route('login') }}">
+                    Masuk
+                </a>
             @else
-            <form action="{{ route('logout') }}" method="POST"
-                style="display: inline;">
-                @csrf
-                <button type="submit">
-                    Keluar
-                </button>
-            </form>
+                <form action="{{ route('logout') }}" method="POST"
+                    style="display: inline;">
+                    @csrf
+                    <button type="submit">
+                        Keluar
+                    </button>
+                </form>
             @endguest
+
         </div>
     </header>
 

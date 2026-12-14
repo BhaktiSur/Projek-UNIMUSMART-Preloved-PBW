@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -10,18 +9,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'role'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -29,18 +22,22 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // Relasi barang milik penjual
     public function barang()
-{
-    return $this->hasMany(Barang::class);
-}
+    {
+        return $this->hasMany(Barang::class);
+    }
 
-public function pembelianChat()
-{
-    return $this->hasMany(Conversation::class, 'buyer_id');
-}
+    // Relasi chat sebagai pembeli
+    public function pembelianChat()
+    {
+        return $this->hasMany(Conversation::class, 'buyer_id');
+    }
 
-public function penjualanChat()
-{
-    return $this->hasMany(Conversation::class, 'seller_id');
-}
+    // Relasi chat sebagai penjual
+    public function penjualanChat()
+    {
+        return $this->hasMany(Conversation::class, 'seller_id');
+    }
 }

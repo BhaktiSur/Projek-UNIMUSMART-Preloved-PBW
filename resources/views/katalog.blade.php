@@ -785,40 +785,4 @@
 
                     </a>
 
-                    <!-- DETAIL BUTTON -->
-                    <div class="catalog-card-footer">
-                        <a href="{{ route('barang.detail', $product->id) }}">
-                            Lihat Detail
-                            <span>&rarr;</span>
-                        </a>
-                    </div>
-
-                </article>
-
-            @empty
-
-                <div class="catalog-empty">
-
-                    <span>🔍</span>
-
-                    <h3>Barang Tidak Ditemukan</h3>
-
-                    <p>
-                        Belum ada barang yang sesuai dengan pencarian
-                        atau filter yang kamu pilih.
-                    </p>
-
-                    <a href="{{ route('barang.katalog') }}">
-                        Lihat Semua Barang
-                    </a>
-
-                </div>
-
-            @endforelse
-
-        </div>
-
-    </div>
-</section>
-
-@endsection
+                  

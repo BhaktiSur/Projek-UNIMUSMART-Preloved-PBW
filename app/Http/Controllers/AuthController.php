@@ -6,41 +6,31 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
 
 class AuthController extends Controller
 {
     // REGISTER
-    
-public function register(Request $request)
-{
-    $validated = $request->validate([
-        'name' => 'required|string|max:255',
-        'email' => 'required|email|max:255|unique:users,email',
-        'role' => 'required|in:pembeli,penjual',
-        'password' => 'required|string|min:8|confirmed',
-    ]);
+    public function register(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email',
+            'role' => 'required|in:pembeli,penjual',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
 
-    $user = new User();
+        $user = new User();
 
-    $user->name = $validated['name'];
-    $user->email = $validated['email'];
-    $user->role = $validated['role'];
-    $user->password = Hash::make($validated['password']);
+        $user->name = $validated['name'];
+        $user->email = $validated['email'];
+        $user->role = $validated['role'];
+        $user->password = Hash::make($validated['password']);
 
-    $user->save();
+        $user->save();
 
-    Auth::login($user);
-
-    $request->session()->regenerate();
-
-    if ($user->role === 'penjual') {
-        return redirect('/dashboard-penjual');
+        return redirect()->route('login')
+            ->with('success', 'Pendaftaran berhasil! Silakan login menggunakan akun kamu.');
     }
-
-    return redirect('/dashboard-pembeli');
-}
-
 
     // LOGIN
     public function login(Request $request)

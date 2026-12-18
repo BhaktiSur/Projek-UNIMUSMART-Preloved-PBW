@@ -5,10 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>@yield('title', 'Preloved UNIMUS')</title>
+    <title>@yield('title', 'UNIMUSMART')</title>
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-
     <script src="{{ asset('js/app.js') }}" defer></script>
 </head>
 
@@ -18,7 +17,7 @@
         <div class="container">
 
             <a href="{{ url('/index') }}" class="logo">
-                Preloved UNIMUS
+                UNIMUSMART
             </a>
 
             <nav class="navbar">
@@ -28,13 +27,21 @@
                     Beranda
                 </a>
 
-                <a href="{{ url('/katalog') }}"
+                <a href="{{ route('barang.katalog') }}"
                     class="{{ request()->is('katalog*') ? 'active' : '' }}">
                     Katalog
                 </a>
 
                 @auth
-                    @if(auth()->user()->role === 'penjual')
+
+                    @if(auth()->user()->role === 'pembeli')
+
+                        <a href="{{ route('pembeli.dashboard') }}"
+                            class="{{ request()->is('dashboard-pembeli') ? 'active' : '' }}">
+                            Dashboard Pembeli
+                        </a>
+
+                    @elseif(auth()->user()->role === 'penjual')
 
                         <a href="{{ route('penjual.dashboard') }}"
                             class="{{ request()->is('dashboard-penjual') ? 'active' : '' }}">
@@ -47,52 +54,56 @@
                         </a>
 
                     @endif
-                @endauth
-
-                <a href="{{ url('/transaksi') }}"
-                    class="{{ request()->is('transaksi*') ? 'active' : '' }}">
-                    Transaksi
-                </a>
-
-                <a href="{{ url('/bantuan') }}"
-                    class="{{ request()->is('bantuan') ? 'active' : '' }}">
-                    Bantuan
-                </a>
-
-                @auth
-
-                    <a href="{{ url('/profil') }}"
-                        class="{{ request()->is('profil') ? 'active' : '' }}">
-                        Profil Saya
-                    </a>
 
                     <a href="{{ route('chat.index') }}"
                         class="{{ request()->is('chat*') ? 'active' : '' }}">
                         Chat
                     </a>
 
+                    <a href="{{ route('profil') }}"
+                        class="{{ request()->is('profil') ? 'active' : '' }}">
+                        Profil Saya
+                    </a>
+
                 @endauth
+
+                <a href="{{ route('transaksi') }}"
+                    class="{{ request()->is('transaksi*') ? 'active' : '' }}">
+                    Transaksi
+                </a>
+
+                <a href="{{ route('bantuan') }}"
+                    class="{{ request()->is('bantuan') ? 'active' : '' }}">
+                    Bantuan
+                </a>
 
             </nav>
 
-            @guest
+            <div class="header-auth">
 
-                <a href="{{ route('login') }}">
-                    Masuk
-                </a>
+                @guest
 
-            @else
+                    <a href="{{ route('login') }}" class="header-login">
+                        Masuk
+                    </a>
 
-                <form action="{{ route('logout') }}" method="POST"
-                    style="display: inline;">
-                    @csrf
+                    <a href="{{ route('register') }}" class="header-register">
+                        Daftar
+                    </a>
 
-                    <button type="submit">
-                        Keluar
-                    </button>
-                </form>
+                @else
 
-            @endguest
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+
+                        <button type="submit" class="header-logout">
+                            Keluar
+                        </button>
+                    </form>
+
+                @endguest
+
+            </div>
 
         </div>
     </header>
@@ -104,12 +115,14 @@
     <footer class="site-footer">
         <div class="container">
 
-            <p>&copy; {{ date('Y') }} Preloved UNIMUS</p>
-            <p>Marketplace preloved mahasiswa UNIMUS.</p>
+            <p>&copy; {{ date('Y') }} UNIMUSMART</p>
+
+            <p>
+                Marketplace preloved mahasiswa Universitas Muhammadiyah Semarang.
+            </p>
 
         </div>
     </footer>
 
 </body>
-
 </html>

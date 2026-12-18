@@ -31,14 +31,23 @@ Route::get('/detailbarang/{id}', [BarangController::class, 'detail'])
 // DASHBOARD PENJUAL
 Route::middleware(['auth', 'role:penjual'])->group(function () {
 
-    Route::view('/dashboard-penjual', 'dashboard-penjual')
-        ->name('penjual.dashboard');
+    Route::get('/dashboard-penjual', [BarangController::class, 'dashboardPenjual'])
+    ->name('penjual.dashboard');
 
     Route::view('/jual', 'jual')
         ->name('barang.create');
 
     Route::post('/jual', [BarangController::class, 'store'])
         ->name('barang.store');
+
+    Route::get('/barang/{id}/edit', [BarangController::class, 'edit'])
+    ->name('barang.edit');
+
+    Route::put('/barang/{id}', [BarangController::class, 'update'])
+        ->name('barang.update');
+
+    Route::delete('/barang/{id}', [BarangController::class, 'destroy'])
+        ->name('barang.destroy');
 
 });
 

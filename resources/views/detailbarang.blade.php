@@ -19,12 +19,22 @@
 
         <div class="product-detail">
 
-            <div class="product-detail-image">
-                <img
-                    src="{{ $product->gambar
-                        ? asset('storage/' . $product->gambar)
-                        : 'https://placehold.co/600x450?text=Foto+Belum+Tersedia' }}"
-                    alt="{{ $product->nama }}">
+             <div class="product-detail-image">
+
+                @if ($product->gambar && \Illuminate\Support\Facades\Storage::disk('public')->exists($product->gambar))
+
+                    <img
+                        src="{{ asset('storage/' . $product->gambar) }}"
+                        alt="{{ $product->nama }}">
+
+                @else
+
+                    <img
+                        src="https://placehold.co/600x450?text=Foto+Belum+Tersedia"
+                        alt="Foto belum tersedia">
+
+                @endif
+
             </div>
 
             <div class="product-detail-info">

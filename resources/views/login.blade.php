@@ -13,6 +13,11 @@
                 Preloved UNIMUS.
             </p>
             
+            @if(session('success'))
+                <div class="alert alert-success">
+                    {{ session('success') }}
+                </div>
+            @endif
 
             {{-- Pesan error --}}
             @if ($errors->any())

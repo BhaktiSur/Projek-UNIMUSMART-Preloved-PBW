@@ -15,7 +15,6 @@ class AuthController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email',
-            'role' => 'required|in:pembeli,penjual',
             'password' => 'required|string|min:8|confirmed',
         ]);
 
@@ -23,7 +22,7 @@ class AuthController extends Controller
 
         $user->name = $validated['name'];
         $user->email = $validated['email'];
-        $user->role = $validated['role'];
+        $user->role = 'pembeli';
         $user->password = Hash::make($validated['password']);
 
         $user->save();
@@ -35,18 +34,25 @@ class AuthController extends Controller
     // LOGIN
     public function login(Request $request)
     {
-        $credentials = $request->validate([
+        $validated = $request->validate([
             'email' => 'required|email',
             'password' => 'required|string',
+            'active_role' => 'required|in:pembeli,penjual',
         ]);
 
+        $credentials = [
+            'email' => $validated['email'],
+            'password' => $validated['password'],
+        ];
+
         if (Auth::attempt($credentials)) {
-
             $request->session()->regenerate();
+            $request->session()->put(
+                'active_role',
+                $validated['active_role']
+            );
 
-            $user = Auth::user();
-
-            return $this->redirectDashboard($user)
+            return $this->redirectDashboard($validated['active_role'])
                 ->with('success', 'Berhasil login!');
         }
 
@@ -54,13 +60,26 @@ class AuthController extends Controller
             ->withErrors([
                 'email' => 'Email atau kata sandi yang kamu masukkan salah.',
             ])
-            ->onlyInput('email');
+            ->withInput($request->only('email', 'active_role'));
     }
 
-    // REDIRECT SESUAI ROLE
-    private function redirectDashboard(User $user)
+    // BERGANTI MODE PEMBELI/PENJUAL
+    public function switchRole(Request $request)
     {
-        if ($user->role === 'penjual') {
+        $validated = $request->validate([
+            'role' => 'required|in:pembeli,penjual',
+        ]);
+
+        $request->session()->put('active_role', $validated['role']);
+
+        return $this->redirectDashboard($validated['role'])
+            ->with('success', 'Berhasil berganti mode!');
+    }
+
+    // REDIRECT SESUAI MODE AKTIF
+    private function redirectDashboard(string $role)
+    {
+        if ($role === 'penjual') {
             return redirect()->route('penjual.dashboard');
         }
 

@@ -14,18 +14,17 @@
 
             {{-- Pesan error --}}
             @if ($errors->any())
-                <div class="alert alert-danger">
-                    <ul>
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
             @endif
 
             <form action="{{ route('register.store') }}" method="POST">
                 @csrf
-
                 <div class="form-group">
                     <label for="nama">Nama Lengkap</label>
                     <input
@@ -35,8 +34,7 @@
                         value="{{ old('name') }}"
                         placeholder="Masukkan nama lengkap"
                         autocomplete="name"
-                        required
-                    >
+                        required>
                 </div>
 
                 <div class="form-group">
@@ -48,27 +46,7 @@
                         value="{{ old('email') }}"
                         placeholder="Masukkan email"
                         autocomplete="email"
-                        required
-                    >
-                </div>
-
-                {{-- Pilihan Role --}}
-                <div class="form-group">
-                    <label for="role">Daftar Sebagai</label>
-
-                    <select id="role" name="role" required>
-                        <option value="">Pilih jenis akun</option>
-
-                        <option value="pembeli"
-                            {{ old('role') == 'pembeli' ? 'selected' : '' }}>
-                            Pembeli
-                        </option>
-
-                        <option value="penjual"
-                            {{ old('role') == 'penjual' ? 'selected' : '' }}>
-                            Penjual
-                        </option>
-                    </select>
+                        required>
                 </div>
 
                 <div class="form-group">
@@ -79,8 +57,7 @@
                         name="password"
                         placeholder="Buat kata sandi"
                         autocomplete="new-password"
-                        required
-                    >
+                        required>
                 </div>
 
                 <div class="form-group">
@@ -94,8 +71,7 @@
                         name="password_confirmation"
                         placeholder="Ulangi kata sandi"
                         autocomplete="new-password"
-                        required
-                    >
+                        required>
                 </div>
 
                 <button type="submit">Daftar</button>

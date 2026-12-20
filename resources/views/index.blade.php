@@ -22,7 +22,28 @@
             <button type="submit">Cari Barang</button>
         </form>
 
-        <a href="{{ url('/jual') }}">Mulai Jual Barang</a>
+        @auth
+        @if(session('active_role', auth()->user()->role) === 'penjual')
+        <a href="{{ route('barang.create') }}">
+            Mulai Jual Barang
+        </a>
+
+        @else
+        <form action="{{ route('role.switch') }}" method="POST">
+            @csrf
+            <input type="hidden" name="role" value="penjual">
+
+            <button type="submit">
+                Beralih ke Mode Penjual
+            </button>
+        </form>
+        @endif
+
+        @else
+        <a href="{{ route('login', ['active_role' => 'penjual']) }}">
+            Masuk untuk Mulai Jual Barang
+        </a>
+        @endauth
     </div>
 </section>
 

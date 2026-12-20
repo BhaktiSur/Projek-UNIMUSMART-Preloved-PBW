@@ -17,7 +17,18 @@ class RoleMiddleware
             return redirect('/login');
         }
 
-        if ($request->user()->role !== $role) {
+        $activeRole = $request->session()->get('active_role');
+        if (!in_array($activeRole, ['pembeli', 'penjual'], true)) {
+
+            $activeRole = $request->user()->role;
+            if (!in_array($activeRole, ['pembeli', 'penjual'], true)) {
+                $activeRole = 'pembeli';
+            }
+
+            $request->session()->put('active_role', $activeRole);
+        }
+
+        if ($activeRole !== $role) {
             abort(403, 'Kamu tidak memiliki akses ke halaman ini.');
         }
 

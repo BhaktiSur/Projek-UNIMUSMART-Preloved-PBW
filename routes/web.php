@@ -32,7 +32,7 @@ Route::get('/detailbarang/{id}', [BarangController::class, 'detail'])
 Route::middleware(['auth', 'role:penjual'])->group(function () {
 
     Route::get('/dashboard-penjual', [BarangController::class, 'dashboardPenjual'])
-    ->name('penjual.dashboard');
+        ->name('penjual.dashboard');
 
     Route::view('/jual', 'jual')
         ->name('barang.create');
@@ -41,14 +41,13 @@ Route::middleware(['auth', 'role:penjual'])->group(function () {
         ->name('barang.store');
 
     Route::get('/barang/{id}/edit', [BarangController::class, 'edit'])
-    ->name('barang.edit');
+        ->name('barang.edit');
 
     Route::put('/barang/{id}', [BarangController::class, 'update'])
         ->name('barang.update');
 
     Route::delete('/barang/{id}', [BarangController::class, 'destroy'])
         ->name('barang.destroy');
-
 });
 
 // DASHBOARD PEMBELI
@@ -56,11 +55,13 @@ Route::middleware(['auth', 'role:pembeli'])->group(function () {
 
     Route::view('/dashboard-pembeli', 'dashboard-pembeli')
         ->name('pembeli.dashboard');
-
 });
 
-// CHAT UNTUK KEDUA ROLE
+// CHAT, LOGOUT, DAN PERGANTIAN MODE
 Route::middleware('auth')->group(function () {
+
+    Route::post('/switch-role', [AuthController::class, 'switchRole'])
+        ->name('role.switch');
 
     Route::get('/chat', [ChatController::class, 'index'])
         ->name('chat.index');
@@ -76,7 +77,6 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
-
 });
 
 // MENU LAINNYA
@@ -87,5 +87,4 @@ Route::middleware('auth')->group(function () {
     Route::view('/transaksi', 'transaksi')->name('transaksi');
 
     Route::view('/bantuan', 'bantuan')->name('bantuan');
-
 });

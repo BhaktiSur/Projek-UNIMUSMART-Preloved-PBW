@@ -44,7 +44,22 @@
                 pada bagian ini.
             </p>
 
-            <a href="{{ url('/jual') }}">Jual Barang Baru</a>
+            @if(session('active_role', auth()->user()->role) === 'penjual')
+            <a href="{{ route('barang.create') }}">
+                Jual Barang Baru
+            </a>
+
+            @else
+            <form action="{{ route('role.switch') }}" method="POST">
+                @csrf
+
+                <input type="hidden" name="role" value="penjual">
+
+                <button type="submit">
+                    Beralih ke Mode Penjual
+                </button>
+            </form>
+            @endif
         </div>
 
         <div class="my-transactions">

@@ -13,6 +13,23 @@
 
 <body>
 
+    {{-- Menentukan mode pengguna --}}
+    @php
+    $activeRole = null;
+
+    if (auth()->check()) {
+    $activeRole = session('active_role');
+
+    if (!in_array($activeRole, ['pembeli', 'penjual'], true)) {
+    $activeRole = auth()->user()->role;
+
+    if (!in_array($activeRole, ['pembeli', 'penjual'], true)) {
+    $activeRole = 'pembeli';
+    }
+    }
+    }
+    @endphp
+
     <header class="site-header">
         <div class="container">
 
@@ -21,7 +38,6 @@
             </a>
 
             <nav class="navbar">
-
                 <a href="{{ url('/index') }}"
                     class="{{ request()->is('index') ? 'active' : '' }}">
                     Beranda
@@ -33,37 +49,33 @@
                 </a>
 
                 @auth
+                @if($activeRole === 'pembeli')
+                <a href="{{ route('pembeli.dashboard') }}"
+                    class="{{ request()->is('dashboard-pembeli') ? 'active' : '' }}">
+                    Dashboard Pembeli
+                </a>
 
-                    @if(auth()->user()->role === 'pembeli')
+                @elseif($activeRole === 'penjual')
+                <a href="{{ route('penjual.dashboard') }}"
+                    class="{{ request()->is('dashboard-penjual') ? 'active' : '' }}">
+                    Dashboard Penjual
+                </a>
 
-                        <a href="{{ route('pembeli.dashboard') }}"
-                            class="{{ request()->is('dashboard-pembeli') ? 'active' : '' }}">
-                            Dashboard Pembeli
-                        </a>
+                <a href="{{ route('barang.create') }}"
+                    class="{{ request()->is('jual') ? 'active' : '' }}">
+                    Jual Barang
+                </a>
+                @endif
 
-                    @elseif(auth()->user()->role === 'penjual')
+                <a href="{{ route('chat.index') }}"
+                    class="{{ request()->is('chat*') ? 'active' : '' }}">
+                    Chat
+                </a>
 
-                        <a href="{{ route('penjual.dashboard') }}"
-                            class="{{ request()->is('dashboard-penjual') ? 'active' : '' }}">
-                            Dashboard Penjual
-                        </a>
-
-                        <a href="{{ route('barang.create') }}"
-                            class="{{ request()->is('jual') ? 'active' : '' }}">
-                            Jual Barang
-                        </a>
-
-                    @endif
-
-                    <a href="{{ route('chat.index') }}"
-                        class="{{ request()->is('chat*') ? 'active' : '' }}">
-                        Chat
-                    </a>
-
-                    <a href="{{ route('profil') }}"
-                        class="{{ request()->is('profil') ? 'active' : '' }}">
-                        Profil Saya
-                    </a>
+                <a href="{{ route('profil') }}"
+                    class="{{ request()->is('profil') ? 'active' : '' }}">
+                    Profil Saya
+                </a>
 
                 @endauth
 
@@ -76,35 +88,39 @@
                     class="{{ request()->is('bantuan') ? 'active' : '' }}">
                     Bantuan
                 </a>
-
             </nav>
 
             <div class="header-auth">
-
                 @guest
+                <a href="{{ route('login') }}" class="header-login">
+                    Masuk
+                </a>
 
-                    <a href="{{ route('login') }}" class="header-login">
-                        Masuk
-                    </a>
-
-                    <a href="{{ route('register') }}" class="header-register">
-                        Daftar
-                    </a>
-
+                <a href="{{ route('register') }}" class="header-register">
+                    Daftar
+                </a>
                 @else
 
-                    <form action="{{ route('logout') }}" method="POST">
-                        @csrf
+                {{-- Tombol ganti mode pengguna --}}
+                <form action="{{ route('role.switch') }}" method="POST" style="display: inline;">
+                    @csrf
 
-                        <button type="submit" class="header-logout">
-                            Keluar
-                        </button>
-                    </form>
+                    <input type="hidden" name="role" value="{{ $activeRole === 'penjual' ? 'pembeli' : 'penjual' }}">
+                    <button type="submit" class="header-switch">
+                        Beralih ke {{ $activeRole === 'penjual' ? 'Pembeli' : 'Penjual' }}
+                    </button>
+                </form>
 
+                {{-- Logout --}}
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+
+                    <button type="submit" class="header-logout">
+                        Keluar
+                    </button>
+                </form>
                 @endguest
-
             </div>
-
         </div>
     </header>
 
@@ -114,15 +130,14 @@
 
     <footer class="site-footer">
         <div class="container">
-
             <p>&copy; {{ date('Y') }} UNIMUSMART</p>
 
             <p>
                 Marketplace preloved mahasiswa Universitas Muhammadiyah Semarang.
             </p>
-
         </div>
     </footer>
 
 </body>
+
 </html>

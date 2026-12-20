@@ -7,16 +7,16 @@
     <div class="container">
         <div class="auth-card">
             <h1>Masuk ke Akun</h1>
-
             <p>
                 Masuk untuk mengelola barang dan transaksi
                 Preloved UNIMUS.
             </p>
-            
+
+            {{-- Notifikasi berhasil --}}
             @if(session('success'))
-                <div class="alert alert-success">
-                    {{ session('success') }}
-                </div>
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
             @endif
 
             {{-- Pesan error --}}
@@ -52,6 +52,22 @@
                         placeholder="Masukkan kata sandi"
                         autocomplete="current-password"
                         required>
+                </div>
+
+                {{-- Pilihan mode login --}}
+                <div class="form-group">
+                    <label for="active_role">Masuk Sebagai</label>
+                    <select id="active_role" name="active_role" required>
+                        <option value="pembeli"
+                            {{ old('active_role', request('active_role', 'pembeli')) == 'pembeli' ? 'selected' : '' }}>
+                            Pembeli
+                        </option>
+
+                        <option value="penjual"
+                            {{ old('active_role', request('active_role')) == 'penjual' ? 'selected' : '' }}>
+                            Penjual
+                        </option>
+                    </select>
                 </div>
 
                 <button type="submit">

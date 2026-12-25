@@ -129,7 +129,7 @@ section h2 {
 
 
 /* ==================================================
-   2. HEADER / NAVIGASI
+    2. HEADER / NAVIGASI
    ================================================== */
 
 .site-header {
@@ -181,6 +181,18 @@ section h2 {
 .site-header .header-auth,
 .site-header .container > a:last-child {
     flex-shrink: 0;
+}
+
+.site-header .header-auth {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.site-header .header-auth .header-login {
+    padding-right: 14px;
+    margin-right: 14px;
+    border-right: 1px solid rgba(255, 255, 255, 0.5);
 }
 
 
